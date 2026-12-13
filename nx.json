@@ -15,7 +15,7 @@
     "svelte": { "tags": [] },
     "svelte-e2e": { "tags": [], "implicitDependencies": ["svelte", "vite"] },
     "tailwind": { "tags": [] },
-    "tailwind-e2e": { "tags": [], "implicitDependencies": ["tailwind"] },
+    "tailwind-e2e": { "tags": [], "implicitDependencies": ["tailwind", "stencil", "svelte"] },
     "docs-docusaurus": { "tags": [] },
     "sveltekit": { "tags": [] },
     "sveltekit-e2e": { "tags": [], "implicitDependencies": ["sveltekit"] },

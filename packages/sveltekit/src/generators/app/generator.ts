@@ -96,10 +96,10 @@ export default async function (host: Tree, options: SveltekitGeneratorSchema) {
   }
 
   return addDependenciesToPackageJson(host, {}, {
-    '@sveltejs/adapter-node': 'next',
-    '@sveltejs/kit': 'next',
+    '@sveltejs/adapter-node': '1.0.0-next.9',
+    '@sveltejs/kit': '1.0.0-next.55',
     'svelte': '^3.29.0',
-    'vite': '^2.1.0',
+    'vite': '2.1.2',
     'svelte-preprocess': '^4.0.0'
   });
 }
