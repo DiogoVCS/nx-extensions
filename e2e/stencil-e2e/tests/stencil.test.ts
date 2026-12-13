@@ -1,8 +1,8 @@
+import { runNxCommandAsync } from '../../utils/run-nx-command';
 import {
   checkFilesExist,
   readJson,
   renameFile,
-  runNxCommandAsync,
   uniq,
 } from '@nrwl/nx-plugin/testing';
 import { ensureNxProject } from '../../utils/nx-project';
