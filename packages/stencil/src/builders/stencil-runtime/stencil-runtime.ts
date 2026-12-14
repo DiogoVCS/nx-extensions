@@ -146,8 +146,8 @@ export function createStencilConfig(
         values.config.packageJsonFilePath = getSystemPath(
           normalize(
             normalize(values.config.packageJsonFilePath).replace(
-              values.projectRoot,
-              values.distDir
+              normalize(values.projectRoot),
+              normalize(values.distDir)
             )
           )
         );

@@ -1,18 +1,18 @@
 import {
   checkFilesExist,
-  ensureNxProject,
   readJson,
   runNxCommandAsync,
   uniq,
 } from '@nrwl/nx-plugin/testing';
+import { ensureNxProject } from '../../utils/nx-project';
 
 describe('svelte e2e', () => {
-  beforeAll(() => {
-    ensureNxProject('@nxext/svelte', 'dist/packages/svelte');
+  beforeAll(async () => {
+    await ensureNxProject([['@nxext/svelte', 'dist/packages/svelte']]);
   });
 
   describe('Svelte app', () => {
-    it('should build svelte application', async (done) => {
+    it('should build svelte application', async () => {
       const plugin = uniq('svelte');
       await runNxCommandAsync(`generate @nxext/svelte:app ${plugin}`);
 
@@ -23,39 +23,35 @@ describe('svelte e2e', () => {
         checkFilesExist(`dist/apps/${plugin}/index.html`)
       ).not.toThrow();
 
-      done();
     });
 
-    it('should add tags to nx.json', async (done) => {
+    it('should add tags to nx.json', async () => {
       const plugin = uniq('sveltetags');
       await runNxCommandAsync(
         `generate @nxext/svelte:app ${plugin} --tags e2etag,e2ePackage`
       );
       const nxJson = readJson('nx.json');
       expect(nxJson.projects[plugin].tags).toEqual(['e2etag', 'e2ePackage']);
-      done();
     });
 
-    it('should generate app into directory', async (done) => {
+    it('should generate app into directory', async () => {
       await runNxCommandAsync(`generate @nxext/svelte:app project/ui`);
       expect(() =>
         checkFilesExist(`apps/project/ui/src/main.ts`)
       ).not.toThrow();
 
-      done();
     });
 
-    it('should be able to run linter', async (done) => {
+    it('should be able to run linter', async () => {
       const plugin = uniq('sveltelint');
       await runNxCommandAsync(`generate @nxext/svelte:app ${plugin}`);
 
       const result = await runNxCommandAsync(`lint ${plugin}`);
       expect(result.stdout).toContain('All files pass linting');
 
-      done();
     });
 
-    it('should be able to run check', async (done) => {
+    it('should be able to run check', async () => {
       const plugin = uniq('svelteappcheck');
       await runNxCommandAsync(`generate @nxext/svelte:app ${plugin}`);
 
@@ -64,12 +60,11 @@ describe('svelte e2e', () => {
         'svelte-check found 0 errors, 0 warnings and 0 hints'
       );
 
-      done();
     });
   });
 
   describe('Svelte lib', () => {
-    it('should create svelte library', async (done) => {
+    it('should create svelte library', async () => {
       const plugin = uniq('sveltelib');
       await runNxCommandAsync(`generate @nxext/svelte:lib ${plugin}`);
 
@@ -77,29 +72,26 @@ describe('svelte e2e', () => {
         checkFilesExist(`libs/${plugin}/src/index.ts`)
       ).not.toThrow();
 
-      done();
     });
 
-    it('should generate lib into directory', async (done) => {
+    it('should generate lib into directory', async () => {
       await runNxCommandAsync(`generate @nxext/svelte:lib project/uilib`);
       expect(() =>
         checkFilesExist(`libs/project/uilib/src/index.ts`)
       ).not.toThrow();
 
-      done();
     });
 
-    it('should be able to run linter', async (done) => {
+    it('should be able to run linter', async () => {
       const plugin = uniq('svelteliblint');
       await runNxCommandAsync(`generate @nxext/svelte:lib ${plugin}`);
 
       const result = await runNxCommandAsync(`lint ${plugin}`);
       expect(result.stdout).toContain('All files pass linting');
 
-      done();
     });
 
-    it('should be able to run check', async (done) => {
+    it('should be able to run check', async () => {
       const plugin = uniq('sveltelibcheck');
       await runNxCommandAsync(`generate @nxext/svelte:lib ${plugin}`);
 
@@ -108,10 +100,9 @@ describe('svelte e2e', () => {
         'svelte-check found 0 errors, 0 warnings and 0 hints'
       );
 
-      done();
     });
 
-    it('should be able build lib if buildable', async (done) => {
+    it('should be able build lib if buildable', async () => {
       const plugin = uniq('sveltelib');
       await runNxCommandAsync(
         `generate @nxext/svelte:lib ${plugin} --buildable`
@@ -124,7 +115,6 @@ describe('svelte e2e', () => {
         checkFilesExist(`dist/libs/${plugin}/bundle.js`)
       ).not.toThrow();
 
-      done();
     });
   });
 });

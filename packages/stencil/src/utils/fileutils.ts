@@ -8,7 +8,7 @@ import {
 import { getSystemPath, Path } from '@angular-devkit/core';
 
 export function getRelativePath(from: string, to: string) {
-  return path.relative(from, to);
+  return path.relative(from, to).split(path.sep).join('/');
 }
 
 export function getDistDir(rootDir: string): string {

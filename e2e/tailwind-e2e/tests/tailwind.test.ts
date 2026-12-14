@@ -2,10 +2,10 @@ import { runNxCommandAsync, uniq, updateFile } from '@nrwl/nx-plugin/testing';
 import { ensureNxProjectWithDeps } from '../utils/testing';
 
 describe('tailwind e2e', () => {
-  it('should create tailwind for stencil', async (done) => {
+  it('should create tailwind for stencil', async () => {
     const plugin = uniq('tailwind');
 
-    ensureNxProjectWithDeps('@nxext/tailwind', 'dist/packages/tailwind', [
+    await ensureNxProjectWithDeps('@nxext/tailwind', 'dist/packages/tailwind', [
       ['@nxext/stencil', 'dist/packages/stencil'],
     ]);
 
@@ -24,13 +24,12 @@ describe('tailwind e2e', () => {
     const result = await runNxCommandAsync(`build ${plugin}`);
     expect(result.stdout).toContain('build finished');
 
-    done();
   });
 
-  it('should create tailwind for svelte', async (done) => {
+  it('should create tailwind for svelte', async () => {
     const plugin = uniq('tailwind');
 
-    ensureNxProjectWithDeps('@nxext/tailwind', 'dist/packages/tailwind', [
+    await ensureNxProjectWithDeps('@nxext/tailwind', 'dist/packages/tailwind', [
       ['@nxext/svelte', 'dist/packages/svelte'],
     ]);
 
@@ -49,6 +48,5 @@ describe('tailwind e2e', () => {
     const result = await runNxCommandAsync(`build ${plugin}`);
     expect(result.stdout).toContain('Bundle complete');
 
-    done();
   });
 });
